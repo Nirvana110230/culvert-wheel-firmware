@@ -1,5 +1,10 @@
 # 轮式巡检底盘固件 · STM32F103ZET6
 
+## 适用底盘与发行
+
+本仓归档 STM32F103ZET6 轮式底盘 RC 源码和接口。现行三代机器人采用履带集成路线，履带 EMC 与 STM32 候选拥有独立的虚拟验收和恢复记录。轮式 RC 继续按 [冻结发行](https://github.com/Nirvana110230/culvert-wheel-firmware/releases/tag/wheel-rc-20261124-53c7df15b82d) 管理。履带烧录和真实自主动作仍待实车验收。
+
+
 本工程维护涵洞巡检机器人轮式底盘的独立遥控固件。板端入口为 `Core/Src/main.c::main`，轮式配置统一由 `Application/Src/chassis_app.c::chassis_app_wheel_rc_config()` 生成。Debug 和 Release 使用同一套轮式参数与控制逻辑。实车烧录使用交付目录中的 Release BIN。[正式固件烧录与使用说明](../../wheel-firmware/正式固件烧录与使用说明.md)
 
 `Bsp` 处理 TIM3/TIM8 捕获、串口 DMA 和 RS485 换向。`Services/rc_input` 解析接收器，`Application` 执行模式切换、运动监督与差速换算，`Protocol` 负责 MSSD 和保留的上位机协议。独立档在本机完成初始化，依据遥控和真实电机反馈行驶。[控制链路](docs/chassis-control.md)
